@@ -1,0 +1,64 @@
+﻿@model ProjectManagementSystem.Models.TaskItem
+
+@{
+    ViewData["Title"] = "Детайли за задача";
+}
+
+<div class="container mt-4">
+    <h1>Детайли за задача</h1>
+
+    <div class="card mt-3">
+        <div class="card-body">
+            <h3 class="card-title">@Model.Title</h3>
+
+            <hr />
+
+            <dl class="row">
+                <dt class="col-sm-3">Описание</dt>
+                <dd class="col-sm-9">
+                    @(Model.Description ?? "Няма описание")
+                </dd>
+
+                <dt class="col-sm-3">Проект</dt>
+                <dd class="col-sm-9">
+                    @Model.Project?.Name
+                </dd>
+
+                <dt class="col-sm-3">Категория</dt>
+                <dd class="col-sm-9">
+                    @Model.Category?.Name
+                </dd>
+
+                <dt class="col-sm-3">Приоритет</dt>
+                <dd class="col-sm-9">
+                    @Model.Priority?.Name
+                </dd>
+
+                <dt class="col-sm-3">Дата на създаване</dt>
+                <dd class="col-sm-9">
+                    @Model.CreatedOn.ToLocalTime().ToString("dd.MM.yyyy")
+                </dd>
+
+                <dt class="col-sm-3">Краен срок</dt>
+                <dd class="col-sm-9">
+                    @(Model.DueDate?.ToString("dd.MM.yyyy") ?? "Няма")
+                </dd>
+
+                <dt class="col-sm-3">Статус</dt>
+                <dd class="col-sm-9">
+                    @(Model.IsCompleted ? "Завършена" : "В процес")
+                </dd>
+            </dl>
+
+            <a asp-action="Edit"
+               asp-route-id="@Model.Id"
+               class="btn btn-warning">
+                Редактирай
+            </a>
+
+            <a asp-action="Index" class="btn btn-secondary">
+                Назад
+            </a>
+        </div>
+    </div>
+</div>

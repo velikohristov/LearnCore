@@ -1,0 +1,47 @@
+﻿@model ProjectManagementSystem.Models.TaskItem
+
+@{
+    ViewData["Title"] = "Изтрий задача";
+}
+
+<div class="container mt-4">
+    <h1>Изтриване на задача</h1>
+
+    <div class="alert alert-warning mt-3">
+        Сигурни ли сте, че искате да изтриете тази задача?
+        Това действие не може да бъде отменено.
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <h4>@Model.Title</h4>
+
+            <p>
+                @(Model.Description ?? "Няма описание")
+            </p>
+
+            <p>
+                <strong>Проект:</strong>
+                @Model.Project?.Name
+            </p>
+
+            <p>
+                <strong>Краен срок:</strong>
+                @(Model.DueDate?.ToString("dd.MM.yyyy") ?? "Няма")
+            </p>
+
+            <form asp-action="Delete"
+                  asp-route-id="@Model.Id"
+                  method="post">
+
+                <button type="submit" class="btn btn-danger">
+                    Потвърди изтриването
+                </button>
+
+                <a asp-action="Index" class="btn btn-secondary">
+                    Отказ
+                </a>
+            </form>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,102 @@
+﻿@model IEnumerable<ProjectManagementSystem.Models.TaskItem>
+
+@{
+    ViewData["Title"] = "Моите задачи";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1>Моите задачи</h1>
+
+        <a asp-action="Create" class="btn btn-primary">
+            Създай задача
+        </a>
+    </div>
+
+    <form asp-action="Index" method="get" class="mb-4">
+        <div class="input-group">
+            <input type="text"
+                   name="searchTerm"
+                   value="@ViewBag.SearchTerm"
+                   class="form-control"
+                   placeholder="Търси задача..." />
+
+            <button type="submit" class="btn btn-outline-primary">
+                Търси
+            </button>
+        </div>
+    </form>
+
+    @if (Model.Any())
+    {
+        <div class="table-responsive">
+            <table class="table table-striped table-hover">
+                <thead>
+                    <tr>
+                        <th>Задача</th>
+                        <th>Проект</th>
+                        <th>Категория</th>
+                        <th>Приоритет</th>
+                        <th>Краен срок</th>
+                        <th>Статус</th>
+                        <th>Действия</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var task in Model)
+                    {
+                        <tr>
+                            <td>@task.Title</td>
+                            <td>@task.Project?.Name</td>
+                            <td>@task.Category?.Name</td>
+                            <td>@task.Priority?.Name</td>
+                            <td>
+                                @(task.DueDate?.ToString("dd.MM.yyyy") ?? "Няма")
+                            </td>
+                            <td>
+                                @if (task.IsCompleted)
+                                {
+                                    <span class="badge bg-success">
+                                        Завършена
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-warning text-dark">
+                                        В процес
+                                    </span>
+                                }
+                            </td>
+                            <td>
+                                <a asp-action="Details"
+                                   asp-route-id="@task.Id"
+                                   class="btn btn-sm btn-info">
+                                    Детайли
+                                </a>
+
+                                <a asp-action="Edit"
+                                   asp-route-id="@task.Id"
+                                   class="btn btn-sm btn-warning">
+                                    Редактирай
+                                </a>
+
+                                <a asp-action="Delete"
+                                   asp-route-id="@task.Id"
+                                   class="btn btn-sm btn-danger">
+                                    Изтрий
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info">
+            Все още нямате създадени задачи.
+        </div>
+    }
+</div>
